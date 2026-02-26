@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+  command = "npm run build"
+
+# Proxy API calls to your Cloudflare Worker (set WORKER_ORIGIN in Netlify UI)
+[[redirects]]
+  from = "/api/*"
+  to = ":WORKER_ORIGIN/api/:splat"
+  status = 200
+  force = true

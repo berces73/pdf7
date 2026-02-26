@@ -1,0 +1,22 @@
+name: CI
+on: [push]
+jobs:
+  worker-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Basic tree check
+        run: |
+          test -f _worker.js
+          test -f wrangler.toml || echo "wrangler.toml missing (add before deploy)"
+  processor-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install processor deps
+        run: |
+          cd processor
+          npm ci || npm install

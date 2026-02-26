@@ -1,0 +1,25 @@
+[Unit]
+Description=PDF Platform Processor (Ghostscript/LibreOffice/Tesseract)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pdf-platform/processor
+EnvironmentFile=/opt/pdf-platform/processor/.env
+ExecStart=/usr/bin/node /opt/pdf-platform/processor/src/server.js
+Restart=always
+RestartSec=2
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/tmp /opt/pdf-platform/processor
+
+# Logs
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
